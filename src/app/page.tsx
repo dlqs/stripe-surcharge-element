@@ -115,6 +115,7 @@ export default function Page() {
     <main className="page">
       <div className="doc">
         <header className="doc-head">
+          <p className="doc-pkg">stripe-surcharge-element</p>
           <h1>Stop eating Stripe&apos;s card fees.</h1>
           <p className="doc-tagline">
             A drop-in Stripe Elements component that charges the card fee to the customer and
