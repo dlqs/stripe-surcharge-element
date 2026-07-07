@@ -1,0 +1,721 @@
+:root {
+  /* Enamelware palette — Singapore kopitiam cup: white enamel, jade rim, red band. */
+  --enamel: #fbfbf8;
+  --panel: #ffffff;
+  --ink: #181712;
+  --muted: #6e6b60;
+  --faint: #9a978c;
+  --jade: #0e7a66;
+  --jade-ink: #0a5646;
+  --jade-wash: #e8f3ef;
+  --vermilion: #c63a22;
+  --vermilion-wash: #fbeae5;
+  --amber-ink: #8a5a00;
+  --amber-wash: #fbf3df;
+  --amber-line: #ecdcac;
+  --line: #ece9e0;
+  --line-strong: #ddd9cd;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --radius: 14px;
+  --radius-sm: 10px;
+
+  --font-display: ui-sans-serif, system-ui;
+  --font-body: ui-sans-serif, system-ui;
+  --font-mono: ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--enamel);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ----------------------------------------------------------------------------
+   Demo page shell
+   ------------------------------------------------------------------------- */
+
+.page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(24px, 5vw, 56px) 20px 72px;
+  background: var(--enamel);
+}
+
+/* ----------------------------------------------------------------------------
+   Integration guide document
+   ------------------------------------------------------------------------- */
+
+.doc {
+  width: 100%;
+  max-width: 800px;
+}
+
+.doc-head {
+  margin-bottom: 8px;
+}
+.doc-head h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(28px, 4.4vw, 36px);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  margin: 0 0 12px;
+}
+.doc-tagline {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0;
+  max-width: 56ch;
+}
+
+.sec {
+  padding: 32px 0;
+  border-top: 1px solid var(--line);
+}
+.sec:first-child {
+  padding-top: 34px;
+}
+.sec h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 26px;
+  letter-spacing: -0.025em;
+  margin: 0 0 14px;
+}
+.sec p {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink);
+  margin: 0 0 14px;
+}
+.sec-lead {
+  color: var(--muted);
+}
+.sec-lead--strong {
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--ink);
+  font-weight: 400;
+}
+.sec-lead--strong b {
+  font-weight: 800;
+}
+.note {
+  margin-top: 16px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.sec i {
+  font-style: italic;
+}
+.sec b {
+  font-weight: 600;
+}
+.step {
+  margin-top: 22px;
+}
+
+/* Code blocks */
+.code {
+  margin: 0 0 8px;
+  padding: 14px 16px;
+  background: #f5f4ef;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #2c2b25;
+  white-space: pre;
+}
+.code code {
+  font: inherit;
+}
+.code--sh {
+  color: var(--jade-ink);
+}
+
+/* Fee table (kept narrow) */
+.fees-wrap {
+  max-width: 540px;
+  margin: 0 0 16px;
+}
+.fees-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.fees-cap {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.region {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.region select {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--ink);
+  padding: 5px 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--panel);
+  cursor: pointer;
+}
+.region select:focus-visible {
+  outline: 2px solid var(--jade);
+  outline-offset: 1px;
+}
+table.fees {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--panel);
+}
+table.fees th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--faint);
+  padding: 9px 15px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+table.fees th:nth-child(2),
+table.fees th:nth-child(3) {
+  text-align: right;
+}
+table.fees td {
+  padding: 11px 15px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--line);
+}
+table.fees tr:last-child td {
+  border-bottom: none;
+}
+table.fees .fee {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.fee--high {
+  color: var(--vermilion);
+}
+.fee--mid {
+  color: var(--muted);
+}
+.fee--low {
+  color: var(--jade-ink);
+}
+table.fees .net {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.net--low {
+  color: var(--jade-ink);
+}
+
+/* ----------------------------------------------------------------------------
+   Example: merchant configures | customer sees
+   ------------------------------------------------------------------------- */
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: 272px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  margin-top: 4px;
+}
+@media (max-width: 720px) {
+  .demo-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+}
+.side-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+/* Merchant receipts — show Stripe's fee on each method so the take-home is clear */
+.mledger {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+}
+.mtable {
+  width: 100%;
+  border-collapse: collapse;
+}
+.mtable th {
+  text-align: right;
+  vertical-align: bottom;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  padding: 0 0 9px;
+}
+.mtable th:first-child {
+  text-align: left;
+}
+.mrate {
+  display: block;
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--faint);
+  margin-top: 2px;
+  white-space: nowrap;
+}
+.mtable td {
+  font-size: 12.5px;
+  padding: 4px 0;
+}
+.mtable .ml {
+  text-align: left;
+  color: var(--muted);
+}
+.mtable .mn {
+  text-align: right;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  padding-left: 12px;
+}
+.mrow-fee .mn {
+  color: var(--vermilion);
+}
+.mrow-keep td {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+  font-weight: 700;
+}
+.mrow-keep .ml {
+  color: var(--ink);
+}
+.mn-loss {
+  color: var(--vermilion);
+}
+.mledger-note {
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1.5px solid var(--ink);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--jade-ink);
+}
+.mledger-note--loss {
+  color: var(--vermilion);
+}
+
+/* ----------------------------------------------------------------------------
+   Checkout card (host chrome around the drop-in element)
+   ------------------------------------------------------------------------- */
+
+.checkout {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow:
+    0 1px 0 rgba(24, 23, 18, 0.02),
+    0 18px 44px -28px rgba(24, 23, 18, 0.28);
+  overflow: hidden;
+}
+
+.product {
+  display: flex;
+  gap: 16px;
+  padding: 22px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.product-figure {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  flex: none;
+  background: var(--jade-wash);
+  border: 1px solid #d4e8e1;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+}
+
+.product-body h1 {
+  margin: 2px 0 4px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.product-body p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+
+.pt-body {
+  padding: 22px 24px 24px;
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin: 0 0 12px;
+}
+
+/* Stripe Payment Element mount */
+.pt-element {
+  min-height: 44px;
+  margin-bottom: 4px;
+}
+
+/* ----------------------------------------------------------------------------
+   Nudge chip — slides in when a card fee applies
+   ------------------------------------------------------------------------- */
+
+.nudge {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 16px 0 4px;
+  padding: 10px 13px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  line-height: 1.3;
+  border: 1px solid transparent;
+  transition:
+    opacity 240ms var(--ease-out),
+    transform 240ms var(--ease-out);
+}
+.nudge--save {
+  background: var(--jade-wash);
+  border-color: #d4e8e1;
+  color: var(--jade-ink);
+}
+.nudge--flat {
+  background: var(--jade-wash);
+  border-color: #d4e8e1;
+  color: var(--jade-ink);
+}
+.nudge strong {
+  font-weight: 700;
+}
+.nudge-badge {
+  flex: none;
+  align-self: flex-start;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 7px;
+  border-radius: 5px;
+  line-height: 1.5;
+  background: var(--jade);
+  color: #fff;
+}
+.nudge-badge--ok {
+  letter-spacing: 0;
+  padding: 2px 6px;
+}
+
+@starting-style {
+  .nudge {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   Price summary — sits above the payment fields (receipt-style, mono)
+   ------------------------------------------------------------------------- */
+
+.summary {
+  padding: 16px 18px 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: #fcfcfa;
+  margin-bottom: 22px;
+}
+
+.summary-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.summary-num {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accordion: card-fee row expands/collapses on method change */
+.summary-fee {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition:
+    max-height 260ms var(--ease-out),
+    opacity 200ms var(--ease-out);
+}
+.summary-fee--open {
+  max-height: 40px;
+  opacity: 1;
+}
+.summary-line--fee {
+  color: var(--jade-ink);
+}
+.summary-line--fee .summary-num {
+  color: var(--jade-ink);
+}
+
+.summary-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  padding-top: 13px;
+  border-top: 1.5px solid var(--ink);
+}
+.summary-total-label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.summary-method {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--faint);
+  margin-left: 4px;
+}
+
+/* Signature: the animated total figure (NumberFlow ticker) */
+.amt {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 30px;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--ink);
+  --number-flow-char-height: 0.85em;
+  --number-flow-mask-height: 0.2em;
+}
+.summary[data-method="card"] .amt {
+  color: var(--ink);
+}
+
+/* ----------------------------------------------------------------------------
+   Pay button
+   ------------------------------------------------------------------------- */
+
+.pay {
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px 18px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--jade);
+  color: #fff;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition:
+    transform 150ms var(--ease-out),
+    background 150ms var(--ease-out),
+    box-shadow 150ms var(--ease-out);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pay:hover:not(:disabled) {
+    background: var(--jade-ink);
+  }
+}
+.pay:active:not(:disabled) {
+  transform: scale(0.985);
+}
+.pay:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.pay:focus-visible {
+  outline: 2px solid var(--jade-ink);
+  outline-offset: 2px;
+}
+
+.spinner {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  animation: spin 0.6s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.pt-status {
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: center;
+}
+.pt-status--error {
+  color: var(--vermilion);
+}
+.pt-status--ok {
+  color: var(--jade-ink);
+}
+.pt-status--pending {
+  color: var(--muted);
+}
+
+.pt-foot {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--faint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* ----------------------------------------------------------------------------
+   Demo side panel — merchant economics + pass-through dial
+   ------------------------------------------------------------------------- */
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.panel h3 {
+  margin: 0 0 3px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+}
+.panel-sub {
+  margin: 0 0 18px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.dial-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+.dial-head .k {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--faint);
+}
+.dial-head .v {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--jade-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"].dial {
+  width: 100%;
+  accent-color: var(--jade);
+  margin: 2px 0 6px;
+}
+
+.dial-legend {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amt,
+  .amt--tick,
+  .nudge,
+  .pay {
+    transition-property: opacity, background, color;
+    transform: none !important;
+    filter: none !important;
+  }
+  .spinner {
+    animation-duration: 1.2s;
+  }
+}
