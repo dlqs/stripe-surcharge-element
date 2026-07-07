@@ -120,6 +120,15 @@ export default function Page() {
             A drop-in Stripe Elements component that charges the card fee to the customer and
             keeps PayNow flat. You net the same on every sale.
           </p>
+          <p className="doc-links">
+            <a href="https://github.com/dlqs/stripe-surcharge-element" target="_blank" rel="noreferrer">
+              GitHub
+            </a>
+            <span aria-hidden>·</span>
+            <a href="https://www.npmjs.com/package/stripe-surcharge-element" target="_blank" rel="noreferrer">
+              npm
+            </a>
+          </p>
         </header>
 
         {/* ---- Why ---- */}

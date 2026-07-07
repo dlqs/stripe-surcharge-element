@@ -85,6 +85,25 @@ body {
   margin: 0;
   max-width: 56ch;
 }
+.doc-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 0;
+  font-size: 14px;
+}
+.doc-links a {
+  color: var(--jade-ink);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.doc-links a:hover {
+  border-bottom-color: currentColor;
+}
+.doc-links span {
+  color: var(--faint);
+}
 
 .sec {
   padding: 32px 0;
